@@ -1,4 +1,4 @@
-# EX-NO-9-RSA-Algorithm
+<img width="383" height="196" alt="image" src="https://github.com/user-attachments/assets/0e1ccc88-c8b6-4ad8-9f76-ae30dc894cd0" /># EX-NO-9-RSA-Algorithm
 
 ## AIM:
 To Implement RSA Encryption Algorithm in Cryptography
@@ -36,12 +36,75 @@ Step 5: **Security Foundation
 The security of RSA relies on the difficulty of factoring large numbers; thus, choosing sufficiently large prime numbers for \( p \) and \( q \) is crucial for security.
 
 ## Program:
+```
+#include <stdio.h>
 
+int gcd(int a, int b)
+{
+    if (b == 0)
+        return a;
+    return gcd(b, a % b);
+}
+
+long long power(long long base, int exp, int mod)
+{
+    long long result = 1;
+
+    for (int i = 0; i < exp; i++)
+        result = (result * base) % mod;
+
+    return result;
+}
+
+int main()
+{
+    int p, q, n, phi, e, d, m;
+    long long c, decrypted;
+
+    printf("Enter two prime numbers: ");
+    scanf("%d %d", &p, &q);
+
+    n = p * q;
+    phi = (p - 1) * (q - 1);
+
+    for (e = 2; e < phi; e++)
+    {
+        if (gcd(e, phi) == 1)
+            break;
+    }
+
+    for (d = 1; d < phi; d++)
+    {
+        if ((d * e) % phi == 1)
+            break;
+    }
+
+    printf("Public Key: (%d, %d)\n", e, n);
+    printf("Private Key: (%d, %d)\n", d, n);
+
+    printf("Enter the message as a number: ");
+    scanf("%d", &m);
+
+    if (m < 0 || m >= n)
+    {
+        printf("Invalid message");
+        return 0;
+    }
+
+    c = power(m, e, n);
+    printf("Encrypted Message: %lld\n", c);
+
+    decrypted = power(c, d, n);
+    printf("Decrypted Message: %lld\n", decrypted);
+
+    return 0;
+}
+```
 
 
 
 ## Output:
-
+<img width="383" height="196" alt="image" src="https://github.com/user-attachments/assets/896fc337-7507-4d7e-b39c-4e2cabf05672" />
 
 
 ## Result:
